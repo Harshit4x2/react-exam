@@ -1,0 +1,18 @@
+{
+  "students": [
+    {
+      "id": "1",
+      "name": "John Doe",
+      "rollNumber": "101",
+      "class": "10th Grade",
+      "email": "john.doe@example.com"
+    },
+    {
+      "id": "2",
+      "name": "Jane Smith",
+      "rollNumber": "102",
+      "class": "11th Grade",
+      "email": "jane.smith@example.com"
+    }
+  ]
+}
