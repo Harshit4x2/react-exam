@@ -1,24 +1,56 @@
-import logo from './logo.svg';
+import React, { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { restoreSession } from './redux/actions/authActions';
 import './App.css';
 
+import Navbar from './components/Navbar';
+import StudentList from './components/StudentList';
+import StudentForm from './components/StudentForm';
+import StudentDetails from './components/StudentDetails';
+import Login from './components/Login';
+import PrivateRoute from './components/PrivateRoute';
+
 function App() {
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(restoreSession());
+  }, [dispatch]);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <div className="App bg-light" style={{ minHeight: '100vh' }}>
+        <Navbar />
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route 
+            path="/" 
+            element={
+              <PrivateRoute>
+                <StudentList />
+              </PrivateRoute>
+            } 
+          />
+          <Route 
+            path="/add" 
+            element={
+              <PrivateRoute>
+                <StudentForm />
+              </PrivateRoute>
+            } 
+          />
+          <Route 
+            path="/student/:id" 
+            element={
+              <PrivateRoute>
+                <StudentDetails />
+              </PrivateRoute>
+            } 
+          />
+        </Routes>
+      </div>
+    </Router>
   );
 }
 

@@ -2,17 +2,18 @@
   "students": [
     {
       "id": "1",
-      "name": "John Doe",
-      "rollNumber": "101",
-      "class": "10th Grade",
-      "email": "john.doe@example.com"
+      "name": "harshit",
+      "rollNumber": "1",
+      "class": "10-a",
+      "email": "harshit12@example.com"
     },
     {
-      "id": "2",
-      "name": "Jane Smith",
+      "name": "Harshit Ladumor",
       "rollNumber": "102",
-      "class": "11th Grade",
-      "email": "jane.smith@example.com"
+      "class": "10-a",
+      "email": "ladumorharshit@gmail.com",
+      "id": "bVqyjVXUDSI"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
